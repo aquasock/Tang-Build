@@ -6,8 +6,9 @@ record, scripts and captured evidence are committed.
 
 ## Project Apicula — MIT
 
-Bitstream documentation and tooling for Gowin FPGAs. The device databases this
-whole flow rests on — including `GW5AST-138C.msgpack.xz` — are theirs.
+Bitstream documentation and tooling for Gowin FPGAs. The tooling is theirs,
+under MIT: the `apycula` package, the device-database *builder*, and the bitstream
+documentation this whole flow rests on.
 
 - https://github.com/YosysHQ/apicula
 - Licence: MIT
@@ -15,6 +16,21 @@ whole flow rests on — including `GW5AST-138C.msgpack.xz` — are theirs.
   `examples/gw5a/` target and pin constraints this repository's script builds
 - The example design `uart-message-tangconsole138k.v`, whose payload is captured
   under `evidence/`, is theirs
+
+**The device database is not apicula's own work, and MIT does not cover it.**
+`GW5AST-138C.msgpack.xz` is *generated*: `apycula.chipdb_builder` parses Gowin's
+proprietary device files — `$GOWINHOME/IDE/share/device/GW5AST-138C/`
+`GW5AST-138C.{fse,dat,tm}` — and writes the database from them. The builder is
+MIT; what it emits is derived from vendor data whose terms are Gowin's, not
+apicula's. That is why this repository ships no database, only the recipe and
+the digest to check the result against, and why a clone alone cannot produce a
+bitstream.
+
+Corrected 2026-11-03: this file previously said the databases were apicula's and
+MIT, which is true of the database apicula publishes for other devices and not
+true of the one this flow regenerates. The distinction matters to anyone
+redistributing a release, so it is stated here rather than left to be inferred
+from `TOOLCHAIN.md`.
 
 ## nextpnr — ISC
 

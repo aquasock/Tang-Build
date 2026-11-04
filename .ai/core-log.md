@@ -2417,3 +2417,33 @@ Later work overtook three of this repository's conclusions, and all three were c
 - User Test: N/A
 
 ---
+
+## 79 COMMIT Unreleased 2026-11-03T21:00:29-07:00
+
+#### Coming From:
+
+Unreleased 3501e26
+
+#### Purpose:
+
+Correct this repository's licensing record where it claimed the device database this flow generates is apicula's MIT work, which it is not.
+
+#### Outcome:
+
+`THIRD_PARTY.md`'s Project Apicula section said the device databases this whole flow rests on, "including `GW5AST-138C.msgpack.xz`", are apicula's and MIT. That is true of the databases apicula publishes for devices it has documentation for and false of the one this flow uses: `apycula.chipdb_builder` parses Gowin's proprietary device files under `$GOWINHOME/IDE/share/device/GW5AST-138C/` -- `GW5AST-138C.fse`, `.dat` and `.tm` -- and writes the database from them, so the builder is MIT and what it emits is derived from vendor data whose terms are Gowin's. `TOOLCHAIN.md` already said the database is "regenerated locally, never fetched, and a clone alone cannot produce a bitstream"; the licence record contradicted it, and the record is what anyone redistributing a release would read. The section now separates the tooling, which is apicula's and MIT, from the generated database, which is vendor-derived, and says why this repository ships the recipe and a digest rather than the file. The correction is dated in place rather than silently rewritten, because the previous claim could have been relied on. Nothing else was found to be affected: the rest of the file's attributions were re-read against what each component actually is, and the other three entries -- nextpnr ISC, yosys ISC, and the not-redistributed section covering Sipeed's and Gowin's bundles -- are accurate as written. This was a documentation-only cycle: no tool, script, finding or evidence file changed, no build was made and no hardware was involved, so all three statuses are not applicable. The required core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff and confirmed it touches only this log, that `.ai/core.md` was not changed and no settled entry was rewritten, and validated this entry as number 79 of the active log with exactly six sections, one-sentence Purpose, prose in Outcome and Next Steps, allowed Status values and only eligible paths in Files Modified. Numbering did not land where it was first written: this entry was begun as 78 against local `737ddb4`, and the push was refused because `3501e26` -- itself entry 78 -- had landed upstream while the working copy sat one commit behind. The work was moved onto that tip and renumbered rather than forced over it, so the upstream entry 78 keeps its number and this one follows it.
+
+#### Next Steps:
+
+The open licensing question is unchanged and is the user's to decide, not this file's to answer: `deps.conf` in TinyTang records the database's digest and the recipe to regenerate it, and a release for a machine without the vendor install would need the database shipped, which is a redistribution decision about vendor-derived data before it is an engineering one. The same applies to the Gowin EDA install the generator needs, already listed as an unpinned vendor gap. Nothing else in this repository depends on the corrected wording; the claims in `TOOLCHAIN.md` and `FINDINGS.md` were checked against it and agree. A working copy that sits behind `origin` costs a cycle to notice, so keeping it fetched before starting a cycle is worth doing rather than discovering at push time.
+
+#### Files Modified:
+
+- THIRD_PARTY.md
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---
