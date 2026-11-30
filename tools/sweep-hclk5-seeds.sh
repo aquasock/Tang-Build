@@ -25,6 +25,7 @@ set -euo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/.." && pwd)
+. "$here/../scripts/env.sh"
 
 tree=${1:-}
 max=${2:-20}
@@ -59,9 +60,9 @@ for seed in $(seq 1 "$max"); do
         echo "seed $seed reaches ZERO hclk5 failures -- routed netlist kept at" >&2
         echo "  $out/pnr-seed-$seed.json" >&2
         echo "pack it with:" >&2
-        echo "  PYTHONHOME=/home/vash/oss-cad-suite \\" >&2
-        echo "  PYTHONPATH=\$APICULA_FORK:/home/vash/tools/pydeps \\" >&2
-        echo "  /home/vash/oss-cad-suite/py3bin/python3 -m apycula.gowin_pack \\" >&2
+        echo "  PYTHONHOME=$OSS_CAD_SUITE \\" >&2
+        echo "  PYTHONPATH=\$APICULA_FORK:$PYDEPS \\" >&2
+        echo "  $OSS_CAD_SUITE/py3bin/python3 -m apycula.gowin_pack \\" >&2
         echo "      -d GW5AST-138C -o desktop-seed-$seed.fs $out/pnr-seed-$seed.json" >&2
         exit 0
     fi

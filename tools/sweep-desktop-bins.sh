@@ -28,6 +28,7 @@ set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/.." && pwd)
+. "$here/../scripts/env.sh"
 
 tree=${1:-}; outdir=${2:-}
 shift 2 2>/dev/null || true
@@ -43,9 +44,9 @@ seeds=("$@")
 netlist=$tree/nestang-top-open.json
 [[ -f $netlist ]] || { echo "no synthesised netlist at $netlist -- run synth first" >&2; exit 2; }
 
-PY=${PY:-/home/vash/oss-cad-suite/py3bin/python3}
-export PYTHONHOME=${PYTHONHOME:-/home/vash/oss-cad-suite}
-export PYTHONPATH=/run/media/vash/GIT/apicula-mathieufro:/home/vash/tools/pydeps${PYTHONPATH:+:$PYTHONPATH}
+PY=${PY:-$OSS_CAD_SUITE/py3bin/python3}
+export PYTHONHOME=${PYTHONHOME:-$OSS_CAD_SUITE}
+export PYTHONPATH=/run/media/vash/GIT/apicula-mathieufro:$PYDEPS${PYTHONPATH:+:$PYTHONPATH}
 
 build_one() {
     local seed=$1 w=$2

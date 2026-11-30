@@ -32,6 +32,7 @@ set -uo pipefail
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/.." && pwd)
+. "$here/../scripts/env.sh"
 
 tree=${1:-}
 shift || true
@@ -106,9 +107,9 @@ if [[ -n $winner ]]; then
     echo "WINNER: seed $winner routed with no hclk5 fabric fallback." >&2
     echo "its routed netlist is $sweep/seed-$winner/pnr.json" >&2
     echo "pack it with the fork's apycula (no *_as_gpio options):" >&2
-    echo "  PYTHONHOME=/home/vash/oss-cad-suite \\" >&2
-    echo "  PYTHONPATH=/run/media/vash/GIT/apicula-mathieufro:/home/vash/tools/pydeps \\" >&2
-    echo "  /home/vash/oss-cad-suite/py3bin/python3 -m apycula.gowin_pack \\" >&2
+    echo "  PYTHONHOME=$OSS_CAD_SUITE \\" >&2
+    echo "  PYTHONPATH=/run/media/vash/GIT/apicula-mathieufro:$PYDEPS \\" >&2
+    echo "  $OSS_CAD_SUITE/py3bin/python3 -m apycula.gowin_pack \\" >&2
     echo "      -d GW5AST-138C -o desktop-seed-$winner.fs $sweep/seed-$winner/pnr.json" >&2
     exit 0
 fi
