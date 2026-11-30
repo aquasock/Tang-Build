@@ -212,7 +212,7 @@ settle it outright.
    fuses at the three TMDS tiles before changing what the packer emits.
 3. `scripts/build-clock-smoke.sh`'s `/tmp` defaults are repaired — its output
    directory, its nextpnr directory and its Python dependency directory now
-   point at durable paths under `/home/vash/tools`, and it refuses
+   point at durable paths under `toolchain/`, and it refuses
    oss-cad-suite's nextpnr by path with the reason spelled out.  The caution
    that remains is the revision coupling: `gowin_pack` loads the chipdb at pack
    time, so the nextpnr binary and the device database must be regenerated
@@ -225,7 +225,7 @@ settle it outright.
 
 Nothing from Sipeed's or Gowin's download bundles is redistributed here. The
 device database in use is **generated locally from the vendor install** at
-`/home/vash/tools/gowin-1.9.11.03`, not the one published in Apicula's PyPI
+`toolchain/gowin-1.9.11.03`, not the one published in Apicula's PyPI
 package. It has to be: the published database is built by Apicula's CI from
 vendor `.dat` files and, for `GW5AST-138C`, carries none of the clock data —
 `hclk_pips` 0, `io2hclk` 0, `hclk_div2` 0 and no `HAS_5A_HCLK` — which nextpnr

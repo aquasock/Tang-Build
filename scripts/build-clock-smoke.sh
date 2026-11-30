@@ -2,10 +2,10 @@
 #
 # Build the clock-smoke design: the desktop core's clock chain, isolated.
 #
-#   scripts/build-clock-smoke.sh [out-dir]        (default /home/vash/tools/clock-smoke)
+#   scripts/build-clock-smoke.sh [out-dir]        (default build/clock-smoke)
 #
 #   NEXTPNR_BUILD   directory holding nextpnr-himbaechel
-#                   (default /home/vash/tools/nextpnr-mathieufro)
+#                   (default toolchain/nextpnr-mathieufro)
 #
 # Nothing here defaults into /tmp.  It used to, and that cost this project a
 # bitstream to a reboot: `/tmp/tb/clock-smoke` was where the only build of this
@@ -24,12 +24,12 @@ set -euo pipefail
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/.." && pwd)
 src="$root/fpga/clock-smoke"
-out="${1:-/home/vash/tools/clock-smoke}"
+. "$here/env.sh"
+out="${1:-$TANG_BUILD_OUT/clock-smoke}"
 
 A=${APICULA_FORK:-/run/media/vash/GIT/apicula-mathieufro}
-NPNR=${NEXTPNR_BUILD:-/home/vash/tools/nextpnr-mathieufro}/nextpnr-himbaechel
-PY=${PY:-/home/vash/oss-cad-suite/py3bin/python3}
-PYDEPS=${PYDEPS:-/home/vash/tools/pydeps}
+NPNR=$NEXTPNR_BUILD/nextpnr-himbaechel
+
 DEVICE_PART="GW5AST-LV138PG484AC1/I0"
 DEVICE_FAMILY="GW5AST-138C"
 

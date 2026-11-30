@@ -62,7 +62,8 @@ if [[ -z ${SYNTH_DESKTOP_NO_ENV:-} ]]; then
 fi
 
 # The fork's nextpnr, not the suite's -- see the header.
-default_nextpnr=/home/vash/tools/nextpnr-mathieufro/nextpnr-himbaechel
+. "$here/env.sh"
+default_nextpnr=$NEXTPNR_BUILD/nextpnr-himbaechel
 nextpnr=${NEXTPNR_HIMBAECHEL:-$default_nextpnr}
 case $nextpnr in
     */oss-cad-suite/*)

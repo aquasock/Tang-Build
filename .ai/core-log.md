@@ -2447,3 +2447,39 @@ The open licensing question is unchanged and is the user's to decide, not this f
 - User Test: N/A
 
 ---
+
+## 80 COMMIT Unreleased 2026-11-30T16:48:41-07:00
+
+#### Coming From:
+
+Unreleased 14bfbd7
+
+#### Purpose:
+
+Move this project's toolchains from `/home/vash` into a gitignored `toolchain/` beside the repository, at the operator's direction that nothing TinyTang builds from a home directory.
+
+#### Outcome:
+
+Tang-Build's toolchains now live in `toolchain/` and every script resolves them from there, which makes this repository the one place that documents and names the set the sibling projects share. `scripts/env.sh` is new and is the single source: it derives `TANG_TOOLS` from its own location, names `OSS_CAD_SUITE`, `NEXTPNR_BUILD`, `APICULA_FORK`, `GOWINHOME`, `PYDEPS`, `PY` and `TANG_BUILD_OUT`, exports `PYTHONHOME` for nextpnr's embedded interpreter, and fails with a message naming the missing path when the tools are absent, so a checkout moved anywhere still finds its tools and a half-installed set cannot be mistaken for a working one. It also settles a hazard this file already recorded twice: build outputs go under the gitignored `build/`, not into `toolchain/` and not into `/tmp`, which had cost this project a bitstream to a reboot. `scripts/build-clock-smoke.sh`, `scripts/build-desktop-core.sh` and `scripts/pnr-desktop.sh` now source it instead of naming `/home/vash/tools/nextpnr-mathieufro`, `/home/vash/oss-cad-suite/py3bin/python3` and `/home/vash/tools/pydeps`, and `build-clock-smoke.sh` writes to `$TANG_BUILD_OUT/clock-smoke` rather than `/home/vash/tools/clock-smoke`; all three parse. `TOOLCHAIN.md` now extracts the bundle into `toolchain/`, names `toolchain/nextpnr-mathieufro/nextpnr-himbaechel` and `toolchain/pydeps`, and says `scripts/env.sh` is the one place that names paths, while `FINDINGS.md`'s two references follow. `toolchain/` is gitignored, and nothing was tracked under it before it was created, which was checked with `git ls-files` rather than assumed: the directory holds 9.7 GB — oss-cad-suite, the Gowin IDE, both cross toolchains, `pydeps` and the nextpnr builds — copied from `/home/vash` with apparent byte size and file count verified per directory. The originals were left in place because eight other repositories still name them; that removal belongs to the cycle that migrates the last of them. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the active log holds 80 of 100 entries.
+
+#### Next Steps:
+
+Migrate the sibling repositories to `scripts/env.sh`'s convention — TinyVCMI, Tang-Phosphor, TinyTang, Tang-PSX, TinyMaps, Tiny89, TinyPhosphor and MiSTer-DCSS still name `/home/vash/tools` and `/home/vash/oss-cad-suite` — and only then delete those two paths, which is what actually completes the operator's directive. Two matters this cycle did not settle: Tang-Phosphor's `scripts/flash-pico.sh` names `/home/vash/tools/oss-cad-suite-20260925`, a bundle version that does not exist on this machine, so that script has been pointing at nothing and wants deciding rather than renaming; and this entry's predecessor's advice to "keep `/home/vash/tools` as the durable home for builds" is now superseded by `toolchain/`, which should be read wherever entry 33 says otherwise. The clock-panel and display work is unchanged and still waits on the desktop core.
+
+#### Files Modified:
+
+- .gitignore
+- FINDINGS.md
+- TOOLCHAIN.md
+- scripts/build-clock-smoke.sh
+- scripts/build-desktop-core.sh
+- scripts/env.sh
+- scripts/pnr-desktop.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

@@ -4,3 +4,7 @@ __pycache__/
 
 # Harness session state, not project content.
 .codewhale/
+
+# Relocated TinyTang toolchains (oss-cad-suite, Gowin, nextpnr builds,
+# cross toolchains); large and machine-local, not project content.
+toolchain/

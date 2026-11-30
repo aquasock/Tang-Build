@@ -5,7 +5,7 @@
 #   scripts/build-desktop-core.sh <reconstructed-design-tree> [out-dir]
 #
 #   NEXTPNR_BUILD   directory holding nextpnr-himbaechel
-#                   (default /home/vash/tools/nextpnr-mathieufro)
+#                   (default toolchain/nextpnr-mathieufro)
 #   APICULA_FORK    the fork's apycula (default /run/media/vash/GIT/apicula-mathieufro)
 #
 # This is the three steps the project has been running by hand: synthesis
@@ -43,7 +43,8 @@ tree=$(cd "$tree" && pwd)
 out=${2:-$tree/.open-fs}
 
 A=${APICULA_FORK:-/run/media/vash/GIT/apicula-mathieufro}
-NPNR=${NEXTPNR_BUILD:-/home/vash/tools/nextpnr-mathieufro}
+. "$here/env.sh"
+NPNR=$NEXTPNR_BUILD
 # The placement seed.  Placement decides how much clock skew this design's main
 # clock accumulates: `clk` cannot reach the dedicated network from any PLL site,
 # because the HCLK interconnect is not modelled, so it rides general fabric and
@@ -52,8 +53,7 @@ NPNR=${NEXTPNR_BUILD:-/home/vash/tools/nextpnr-mathieufro}
 # refuses to publish one that does not.
 SEED=${NEXTPNR_SEED:-23}
 export NEXTPNR_SEED=$SEED
-PY=${PY:-/home/vash/oss-cad-suite/py3bin/python3}
-PYDEPS=${PYDEPS:-/home/vash/tools/pydeps}
+
 DEVICE_PART="GW5AST-LV138PG484AC1/I0"
 DEVICE_FAMILY="GW5AST-138C"
 

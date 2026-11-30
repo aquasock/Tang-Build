@@ -11,9 +11,15 @@ Download (712 MB) and extract; nothing to install:
 curl -fL -o oss-cad-suite.tgz \
   "$(gh api 'repos/YosysHQ/oss-cad-suite-build/releases?per_page=1' \
       --jq '.[0].assets[] | select(.name|test("linux-x64")) | .browser_download_url')"
-tar xzf oss-cad-suite.tgz
-source ~/oss-cad-suite/environment      # puts everything on PATH
+tar xzf oss-cad-suite.tgz -C toolchain   # toolchain/ is gitignored
+source toolchain/oss-cad-suite/environment   # puts everything on PATH
 ```
+
+Everything below goes in this repository's `toolchain/` directory, which is
+gitignored: the toolchains are large and machine-local, but they belong beside
+the project rather than in a home directory, so a build always runs from the
+synced tree.  `scripts/env.sh` is the single place that names them; source it,
+or set `TANG_TOOLS` to move the whole set.
 
 What it provides, as measured on 2026-10-08:
 
@@ -136,8 +142,9 @@ configure output before trusting a build:
 ```
 
 **Where to build it.**  The fork's binary is expected at
-`/home/vash/tools/nextpnr-mathieufro/nextpnr-himbaechel`, which is what
-`scripts/pnr-desktop.sh` uses unless `NEXTPNR_HIMBAECHEL` says otherwise.  It is
+`toolchain/nextpnr-mathieufro/nextpnr-himbaechel`, which is what
+`scripts/env.sh` names as `$NEXTPNR_BUILD` and what `scripts/pnr-desktop.sh`
+uses unless `NEXTPNR_BUILD` says otherwise.  It is
 deliberately outside `/tmp`: a scratch build is lost to a reboot, and this
 binary carries the regenerated architecture, so losing it costs a rebuild.  A
 build from the fork's `epic/gw5ast138c` tip at `7ed099ec` reproduces the
@@ -179,7 +186,7 @@ Two traps in the suite's Python that cost time here and are not obvious from
 the error: `nextpnr`'s embedded interpreter wants `PYTHONHOME` pointed at the
 bundle, and `save_chipdb` — and so `chipdb_builder` above — needs `msgspec`,
 which the bundle does not ship.  Keep it outside the toolchain install:
-`pip install --target=/home/vash/tools/pydeps msgspec`, then put that directory
+`pip install --target=toolchain/pydeps msgspec`, then put that directory
 on `PYTHONPATH` beside the fork's `apycula`.  It once lived in `/tmp/tb/pydeps`
 and a reboot deleted it, which broke `chipdb_builder` and `gowin_pack` until it
 was restored — the same hazard as a nextpnr build directory under `/tmp`, and
