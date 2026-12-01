@@ -15,8 +15,9 @@
 # button erases it. TinyTang does not run in that arrangement.
 set -euo pipefail
 
-SUITE="${OSS_CAD_SUITE:-$HOME/oss-cad-suite}"
-APICULA="${APICULA_DIR:-$HOME/apicula}"
+. "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+SUITE="${OSS_CAD_SUITE}"
+APICULA="${APICULA_DIR:-$APICULA_FORK}"
 OUT_DIR="${OUT_DIR:-$PWD/build}"
 
 DESIGN="${1:-uart-message}"

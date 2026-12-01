@@ -2483,3 +2483,37 @@ Migrate the sibling repositories to `scripts/env.sh`'s convention — TinyVCMI, 
 - User Test: N/A
 
 ---
+
+## 81 COMMIT Unreleased 2026-11-30T17:05:47-07:00
+
+#### Coming From:
+
+Unreleased c9cdceb
+
+#### Purpose:
+
+Repair the suite fallbacks that entry 80 missed, which named `$HOME/oss-cad-suite` and so broke when that bundle was deleted.
+
+#### Outcome:
+
+Entry 80 searched for `/home/vash` and not for `$HOME`, so five scripts still fell back to `$HOME/oss-cad-suite` and could find neither the suite nor its environment file once the bundle was deleted: `build-clock-smoke.sh`, `build-desktop-core.sh`, `build-desktop-core.sh`'s sibling `synth-desktop.sh`, `pnr-desktop.sh` and `build-open-bitstream.sh`. Each now sources `scripts/env.sh` before it reasons about the suite and takes `$OSS_CAD_SUITE` from it, `pnr-desktop.sh`'s `PYTHONHOME` default follows the same variable, and `build-open-bitstream.sh`'s `APICULA` default now names the fork beside the repository instead of `$HOME/apicula`. One ordering fault was found while doing it and is worth recording because reading the file would not show it: `pnr-desktop.sh` sourced `env.sh` after the line that already used `$OSS_CAD_SUITE`, so the variable was empty where it was needed; the sourcing was moved above it and the line numbers checked afterwards. All scripts parse, and sourcing `scripts/env.sh` from `tools/` resolves `OSS_CAD_SUITE` and `PYDEPS` to the shared directory with no environment inherited. `.ai/core.md` was not changed. The core-syntax audit re-read `.ai/core.md` and `.ai/core-syntax.md`, inspected the complete `.ai/` diff, confirmed `.ai/core.md` unchanged and that no settled log entry was altered, checked this entry's six sections and their canonical order, prose in Outcome and Next Steps, allowed Status values, and that the active log holds 81 of the 100 entries the ring buffer allows.
+
+#### Next Steps:
+
+The clock-panel and display work is unchanged and still waits on the desktop core. Five repositories in this ecosystem remain broken by the same deletion and await the operator's decision: TinyNES, TinyGBC, TinyGBA, TinySNES and TinyPhosphor.
+
+#### Files Modified:
+
+- scripts/build-clock-smoke.sh
+- scripts/build-desktop-core.sh
+- scripts/build-open-bitstream.sh
+- scripts/pnr-desktop.sh
+- scripts/synth-desktop.sh
+
+#### Status:
+
+- Build: N/A
+- Deployment: N/A
+- User Test: N/A
+
+---

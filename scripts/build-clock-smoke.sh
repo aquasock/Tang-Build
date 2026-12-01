@@ -37,7 +37,7 @@ log() { printf '%s\n' "$*" >&2; }
 
 # ------------------------------------------------------------------ environment
 if [[ -z ${OSS_CAD_SUITE_SOURCED:-} ]]; then
-    for env in "$HOME/oss-cad-suite/environment" /opt/oss-cad-suite/environment; do
+    for env in "$OSS_CAD_SUITE/environment" /opt/oss-cad-suite/environment; do
         # shellcheck disable=SC1090
         [[ -f $env ]] && { source "$env"; SUITE=$(cd "$(dirname "$env")" && pwd); break; }
     done

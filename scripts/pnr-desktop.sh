@@ -37,6 +37,9 @@ export LC_ALL=C
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 
+# The shared toolchain paths must be known before the suite fallback below.
+. "$here/env.sh"
+
 tree=${1:-}
 if [[ -z $tree || ! -d $tree ]]; then
     echo "usage: $0 <reconstructed-design-tree> [netlist.json]" >&2
@@ -47,7 +50,7 @@ netlist=${2:-$tree/nestang-top-open.json}
 [[ -f $netlist ]] || { echo "no netlist at $netlist (run synth-desktop.sh first)" >&2; exit 2; }
 
 if [[ -z ${SYNTH_DESKTOP_NO_ENV:-} ]]; then
-    for env in "$HOME/oss-cad-suite/environment" /opt/oss-cad-suite/environment; do
+    for env in "$OSS_CAD_SUITE/environment" /opt/oss-cad-suite/environment; do
         [[ -f $env ]] && { source "$env"; break; }
     done
 fi
@@ -57,12 +60,11 @@ fi
 # the suite was built with and dies with "failed to get the Python codec of the
 # filesystem encoding".  It has to be set again, after that script runs.
 if [[ -z ${SYNTH_DESKTOP_NO_ENV:-} ]]; then
-    : "${PYTHONHOME:=${HOME}/oss-cad-suite}"
+    : "${PYTHONHOME:=$OSS_CAD_SUITE}"
     export PYTHONHOME
 fi
 
 # The fork's nextpnr, not the suite's -- see the header.
-. "$here/env.sh"
 default_nextpnr=$NEXTPNR_BUILD/nextpnr-himbaechel
 nextpnr=${NEXTPNR_HIMBAECHEL:-$default_nextpnr}
 case $nextpnr in
